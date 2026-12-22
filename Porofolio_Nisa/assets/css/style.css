@@ -87,30 +87,35 @@ nav a.active {
 }
 
 .hero {
-    min-height: 85vh;
+    min-height: auto;
     display: flex;
     align-items: center;
-    padding: 100px 0 70px;
+    padding: 35px 0;
     background: linear-gradient(135deg, #2E000D, #800020, #650019);
 }
 
 .hero-content {
     width: 88%;
-    max-width: 1000px;
+    max-width: 1050px;
     margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 35px;
+    row-gap: 10px;
 }
 
 .hero-profile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 35px;
-    width: 100%;
+    display: contents;
 }
 
 .hero-image {
     position: relative;
-    width: 440px !important;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100% !important;
+    max-width: 440px;
     height: 500px !important;
     min-width: 0 !important;
     flex-shrink: 0;
@@ -135,9 +140,11 @@ nav a.active {
 }
 
 .hero-text {
-    flex: 1;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
     min-width: 0;
-    margin-left: 20px;
+    margin: 0;
     text-align: left;
 }
 
@@ -169,9 +176,11 @@ nav a.active {
 }
 
 .hero-description {
+    grid-column: 2;
+    grid-row: 2;
     width: 100%;
-    max-width: 850px;
-    margin-top: 28px;
+    max-width: 500px;
+    margin: 0;
 }
 
 .hero-description p {
@@ -573,18 +582,25 @@ nav a.active {
 .contact-links {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 15px;
     flex-wrap: wrap;
     margin-top: 30px;
 }
 
 .contact-links a {
+    display: inline-flex;
+    width: fit-content;
+    min-width: unset;
+    align-items: center;
+    justify-content: center;
     background: #FFF5E8;
     color: #800020;
     padding: 12px 25px;
     border-radius: 7px;
     font-size: 14px;
     font-weight: 600;
+    white-space: nowrap;
     transition: 0.3s;
 }
 
@@ -724,7 +740,84 @@ nav a {
     cursor: pointer;
 }
 
-/* TABLET */
+.about-page {
+    min-height: 85vh;
+    padding: 90px 0;
+    background: linear-gradient(135deg, #2E000D, #800020, #650019);
+}
+
+.about-page-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.about-page-heading span,
+.about-label {
+    color: #E8C9B8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.about-page-heading h1 {
+    color: #FFF5E8;
+    font-size: 42px;
+    margin: 10px 0;
+}
+
+.about-page-heading p {
+    color: #F0DDE0;
+    font-size: 14px;
+}
+
+.about-page-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 65px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.about-page-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-page-image img {
+    width: 100%;
+    max-width: 350px;
+    height: 430px;
+    object-fit: contain;
+    object-position: center bottom;
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+}
+
+.about-page-text h2 {
+    color: #FFF5E8;
+    font-size: 35px;
+    margin: 8px 0;
+}
+
+.about-page-text h3 {
+    color: #E8C9B8;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.about-page-text p {
+    color: #F0DDE0;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.about-page-text .btn {
+    margin-top: 12px;
+}
+
 @media (max-width: 1024px) {
     .container {
         width: 90%;
@@ -732,20 +825,12 @@ nav a {
 
     .hero-content {
         width: 90%;
-    }
-
-    .hero-profile {
-        gap: 20px;
+        grid-template-columns: 0.85fr 1.15fr;
+        column-gap: 25px;
     }
 
     .hero-image {
-        width: 40% !important;
         height: 380px !important;
-        min-width: 0 !important;
-    }
-
-    .hero-text {
-        margin-left: 0;
     }
 
     .hero-text h1 {
@@ -762,7 +847,6 @@ nav a {
     }
 }
 
-/* TABLET KECIL DAN HP */
 @media (max-width: 768px) {
     .container {
         width: 90%;
@@ -808,30 +892,37 @@ nav a {
     }
 
     .hero {
-        min-height: auto;
-        padding: 65px 0 50px;
+        padding: 40px 0;
     }
 
     .hero-content {
+        display: flex;
+        flex-direction: column;
         width: 90%;
+        max-width: 550px;
+        gap: 5px;
     }
 
     .hero-profile {
-        flex-direction: row;
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 15px;
+        gap: 5px;
     }
 
     .hero-image {
-        width: 40% !important;
-        height: 270px !important;
-        min-width: 0 !important;
+        grid-column: auto;
+        grid-row: auto;
+        width: 300px !important;
+        max-width: 85% !important;
+        height: 320px !important;
+        margin: auto;
     }
 
     .hero-text {
-        width: 60%;
-        margin-left: 0;
-        text-align: left;
+        width: 100%;
+        text-align: center;
+        margin: 0;
     }
 
     .hero-text .greeting {
@@ -840,23 +931,22 @@ nav a {
     }
 
     .hero-text h1 {
-        font-size: clamp(20px, 4vw, 29px);
-    }
-
-    .hero-text h2 {
-        font-size: 17px;
-    }
-
-    .hero-text span {
-        font-size: 12px;
+        font-size: clamp(25px, 5vw, 34px);
     }
 
     .hero-description {
-        margin-top: 20px;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 15px;
+        text-align: center;
     }
 
     .hero-description p {
         font-size: 13px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
     }
 
     .section {
@@ -905,35 +995,56 @@ nav a {
         right: 18px;
         bottom: 18px;
     }
-}
 
-/* HP */
-@media (max-width: 600px) {
-    .hero {
-        padding: 45px 0 40px;
+    .about-page {
+        padding: 65px 0;
     }
 
-    .hero-profile {
-        flex-direction: column;
-        gap: 5px;
+    .about-page-heading {
+        margin-bottom: 35px;
+    }
+
+    .about-page-heading h1 {
+        font-size: 32px;
+    }
+
+    .about-page-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-page-image img {
+        max-width: 260px;
+        height: 300px;
+    }
+
+    .about-page-text {
+        text-align: center;
+    }
+
+    .about-page-text h2 {
+        font-size: 28px;
+    }
+
+    .about-page-text h3 {
+        font-size: 13px;
+    }
+
+    .about-page-text p {
+        font-size: 13px;
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 30px 0 40px;
     }
 
     .hero-image {
         width: 260px !important;
         max-width: 85% !important;
         height: 270px !important;
-        min-width: 0 !important;
-    }
-
-    .hero-text {
-        width: 100%;
-        text-align: center;
-    }
-
-    .hero-text .greeting {
-        font-size: 11px;
-        letter-spacing: 2px;
-        margin-bottom: 7px;
     }
 
     .hero-text h1 {
@@ -941,17 +1052,8 @@ nav a {
         margin-bottom: 8px;
     }
 
-    .hero-text h2 {
-        font-size: 17px;
-    }
-
-    .hero-text span {
-        font-size: 12px;
-    }
-
     .hero-description {
-        margin-top: 18px;
-        text-align: center;
+        margin-top: 10px;
     }
 
     .hero-description p {
@@ -1114,11 +1216,12 @@ nav a {
 
     .contact-links {
         flex-direction: column;
+        align-items: center;
         gap: 10px;
     }
 
     .contact-links a {
-        width: 100%;
+        width: fit-content;
         font-size: 13px;
     }
 
@@ -1145,7 +1248,6 @@ nav a {
     }
 }
 
-/* HP LAYAR KECIL */
 @media (max-width: 360px) {
     .container,
     .hero-content {
@@ -1167,11 +1269,11 @@ nav a {
 
     .hero-buttons {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
     }
 
     .hero-buttons .btn {
-        width: 100%;
+        width: fit-content;
     }
 
     .skill-card {
@@ -1215,207 +1317,5 @@ nav a {
 
     .skill-card {
         animation: none !important;
-    }
-}
-
-.about-page {
-    min-height: 85vh;
-    padding: 90px 0;
-    background: linear-gradient(135deg, #2E000D, #800020, #650019);
-}
-
-.about-page-heading {
-    text-align: center;
-    margin-bottom: 60px;
-}
-
-.about-page-heading span,
-.about-label {
-    color: #E8C9B8;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-.about-page-heading h1 {
-    color: #FFF5E8;
-    font-size: 42px;
-    margin: 10px 0;
-}
-
-.about-page-heading p {
-    color: #F0DDE0;
-    font-size: 14px;
-}
-
-.about-page-content {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    align-items: center;
-    gap: 65px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.about-page-image {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.about-page-image img {
-    width: 100%;
-    max-width: 350px;
-    height: 430px;
-    object-fit: contain;
-    object-position: center bottom;
-    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
-}
-
-.about-page-text h2 {
-    color: #FFF5E8;
-    font-size: 35px;
-    margin: 8px 0;
-}
-
-.about-page-text h3 {
-    color: #E8C9B8;
-    font-size: 15px;
-    margin-bottom: 22px;
-}
-
-.about-page-text p {
-    color: #F0DDE0;
-    font-size: 14px;
-    line-height: 1.9;
-    margin-bottom: 16px;
-}
-
-.about-page-text .btn {
-    margin-top: 12px;
-}
-
-@media (max-width: 768px) {
-    .about-page {
-        padding: 65px 0;
-    }
-
-    .about-page-heading {
-        margin-bottom: 35px;
-    }
-
-    .about-page-heading h1 {
-        font-size: 32px;
-    }
-
-    .about-page-content {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .about-page-image img {
-        max-width: 260px;
-        height: 300px;
-    }
-
-    .about-page-text {
-        text-align: center;
-    }
-
-    .about-page-text h2 {
-        font-size: 28px;
-    }
-
-    .about-page-text h3 {
-        font-size: 13px;
-    }
-
-    .about-page-text p {
-        font-size: 13px;
-        text-align: left;
-    }
-}
-
-.contact-links {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.contact-links a {
-    display: inline-flex;
-    width: fit-content;
-    min-width: unset;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 25px;
-    white-space: nowrap;
-}
-
-@media (max-width: 600px) {
-    .contact-links {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .contact-links a {
-        width: fit-content;
-        min-width: unset;
-    }
-}
-
-/* PERBAIKAN TAMPILAN BERANDA DESKTOP */
-.hero {
-    min-height: auto;
-    padding: 65px 0 60px;
-}
-
-.hero-content {
-    max-width: 1000px;
-}
-
-.hero-profile {
-    gap: 25px;
-    align-items: center;
-}
-
-.hero-image {
-    width: 350px !important;
-    height: 420px !important;
-    flex-shrink: 0;
-}
-
-.hero-text {
-    margin-left: 10px;
-}
-
-.hero-text h1 {
-    font-size: clamp(25px, 3.5vw, 40px);
-}
-
-/* TABLET */
-@media (max-width: 1024px) {
-    .hero-image {
-        width: 320px !important;
-        height: 380px !important;
-    }
-}
-
-/* HP */
-@media (max-width: 600px) {
-    .hero {
-        padding: 45px 0 40px;
-    }
-
-    .hero-image {
-        width: 230px !important;
-        height: 250px !important;
-    }
-
-    .hero-profile {
-        gap: 5px;
     }
 }
