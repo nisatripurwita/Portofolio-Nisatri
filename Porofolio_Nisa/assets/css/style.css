@@ -1336,3 +1336,33 @@ nav a {
         text-align: left;
     }
 }
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.contact-links a {
+    display: inline-flex;
+    width: fit-content;
+    min-width: unset;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-links a {
+        width: fit-content;
+        min-width: unset;
+    }
+}
