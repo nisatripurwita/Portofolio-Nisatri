@@ -34,26 +34,20 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    const cvFile = "assets/cv/CV_Nisatri_Purwita.pdf";
+    const cvFile = "./cv/CV%20NISATRI%20PURWITA.pdf";
 
     document.querySelectorAll(".cv-buttons a").forEach(function (button) {
         const buttonText = button.textContent.trim().toLowerCase();
 
         button.href = cvFile;
 
-        if (
-            buttonText.includes("lihat") ||
-            buttonText.includes("view")
-        ) {
+        if (buttonText.includes("lihat") || buttonText.includes("view")) {
             button.target = "_blank";
             button.rel = "noopener noreferrer";
             button.removeAttribute("download");
         }
 
-        if (
-            buttonText.includes("unduh") ||
-            buttonText.includes("download")
-        ) {
+        if (buttonText.includes("unduh") || buttonText.includes("download")) {
             button.removeAttribute("target");
             button.download = "CV_Nisatri_Purwita.pdf";
         }
