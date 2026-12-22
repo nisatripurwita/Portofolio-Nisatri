@@ -1217,3 +1217,122 @@ nav a {
         animation: none !important;
     }
 }
+
+.about-page {
+    min-height: 85vh;
+    padding: 90px 0;
+    background: linear-gradient(135deg, #2E000D, #800020, #650019);
+}
+
+.about-page-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.about-page-heading span,
+.about-label {
+    color: #E8C9B8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.about-page-heading h1 {
+    color: #FFF5E8;
+    font-size: 42px;
+    margin: 10px 0;
+}
+
+.about-page-heading p {
+    color: #F0DDE0;
+    font-size: 14px;
+}
+
+.about-page-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 65px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.about-page-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-page-image img {
+    width: 100%;
+    max-width: 350px;
+    height: 430px;
+    object-fit: contain;
+    object-position: center bottom;
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+}
+
+.about-page-text h2 {
+    color: #FFF5E8;
+    font-size: 35px;
+    margin: 8px 0;
+}
+
+.about-page-text h3 {
+    color: #E8C9B8;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.about-page-text p {
+    color: #F0DDE0;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.about-page-text .btn {
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .about-page {
+        padding: 65px 0;
+    }
+
+    .about-page-heading {
+        margin-bottom: 35px;
+    }
+
+    .about-page-heading h1 {
+        font-size: 32px;
+    }
+
+    .about-page-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-page-image img {
+        max-width: 260px;
+        height: 300px;
+    }
+
+    .about-page-text {
+        text-align: center;
+    }
+
+    .about-page-text h2 {
+        font-size: 28px;
+    }
+
+    .about-page-text h3 {
+        font-size: 13px;
+    }
+
+    .about-page-text p {
+        font-size: 13px;
+        text-align: left;
+    }
+}
