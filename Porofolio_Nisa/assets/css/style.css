@@ -1,48 +1,13 @@
-html,
-body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-.container,
-.hero-content,
-.hero-profile,
-.hero-description,
-.project-slider,
-.projects-track,
-.project-card,
-.project-info {
-    min-width: 0;
-    max-width: 100%;
-}
-
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
 
     .container {
         width: 90%;
-    }
-
-    /* NAVBAR */
-
-    .nav-container {
-        min-height: 65px;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    nav {
-        width: 100%;
-        left: 0;
-        right: 0;
-        padding: 15px 5%;
-    }
-
-    .hero {
-        min-height: auto;
-        padding: 55px 0 45px;
     }
 
     .hero-content {
@@ -50,20 +15,14 @@ body {
     }
 
     .hero-profile {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 15px;
+        gap: 25px;
     }
 
     .hero-image {
-        width: 280px !important;
-        height: 300px !important;
+        width: 40% !important;
+        height: 350px !important;
         min-width: 0 !important;
-        max-width: 100% !important;
         flex-shrink: 1;
-        margin: auto;
     }
 
     .hero-image img {
@@ -73,35 +32,113 @@ body {
     }
 
     .hero-text {
+        flex: 1;
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    .projects-track .project-card {
+        gap: 20px;
+        padding: 22px;
+    }
+
+    .project-image {
+        height: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        position: sticky;
+    }
+
+    .nav-container {
+        min-height: 65px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
         width: 100%;
+        padding: 12px 5%;
+        background: #2E000D;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        border-bottom: 1px solid #800020;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        width: 100%;
+        padding: 12px 0;
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 0 50px;
+    }
+
+    .hero-profile {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-image {
+        width: 42% !important;
+        height: 280px !important;
+        min-width: 0 !important;
+    }
+
+    .hero-text {
+        width: 58%;
+        text-align: left;
         margin: 0;
-        text-align: center;
     }
 
     .hero-text .greeting {
-        font-size: 12px;
+        font-size: 11px;
+        letter-spacing: 2px;
     }
 
     .hero-text h1 {
-        font-size: 32px;
+        font-size: clamp(21px, 4vw, 30px);
     }
 
     .hero-text h2 {
-        font-size: 19px;
+        font-size: 17px;
     }
 
     .hero-text span {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .hero-description {
-        width: 100%;
         margin-top: 20px;
-        text-align: center;
+    }
+
+    .hero-description p {
+        font-size: 13px;
     }
 
     .hero-buttons {
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     .section {
@@ -113,55 +150,27 @@ body {
     }
 
     .section-heading h2 {
-        font-size: 28px;
+        font-size: 29px;
     }
 
     .skills-slider {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
-        width: 100%;
-        max-width: 450px;
-        padding: 15px 5px;
     }
 
     .skill-card {
-        min-width: 0;
-        width: 100%;
-        padding: 13px 8px;
+        min-width: 115px;
+        padding: 12px 15px;
         font-size: 12px;
     }
 
-    .project-slider {
-        width: 100%;
-        overflow: hidden;
-    }
-
     .projects-track .project-card {
-        flex: 0 0 100%;
-        width: 100%;
-        min-width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: 1fr;
         gap: 20px;
         padding: 20px;
     }
 
     .project-image {
-        width: 100%;
-        height: 260px;
-        flex-shrink: 0;
-    }
-
-    .project-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
-    .project-info {
-        width: 100%;
+        height: 280px;
     }
 
     .project-info h3 {
@@ -172,84 +181,47 @@ body {
         font-size: 13px;
     }
 
-    .project-buttons {
-        gap: 10px;
-    }
-
-    .project-link {
-        padding: 11px 15px;
-    }
-
-    .project-navigation {
-        margin-top: 20px;
-    }
-
     .cv-content {
         width: 100%;
-        padding: 30px 20px;
+        padding: 35px 25px;
     }
 
-    .contact-links {
-        gap: 10px;
-    }
-
-    .contact-links a {
-        padding: 12px 18px;
+    .back-to-top {
+        width: 43px;
+        height: 43px;
+        right: 15px;
+        bottom: 15px;
     }
 }
 
-@media (max-width: 480px) {
-
-    .container {
-        width: 90%;
-    }
-
-    .navbar {
-        width: 100%;
-    }
-
-    .nav-container {
-        min-height: 60px;
-    }
-
-    .logo {
-        font-size: 19px;
-    }
-
-    .menu-toggle {
-        font-size: 25px;
-    }
-
-    nav {
-        top: 60px;
-    }
-    
+@media (max-width: 600px) {
     .hero {
-        padding: 40px 0 45px;
+        padding: 50px 0 40px;
     }
 
     .hero-profile {
-        gap: 12px;
+        flex-direction: column;
+        gap: 5px;
     }
 
     .hero-image {
-        width: 250px !important;
-        height: 260px !important;
+        width: 260px !important;
+        max-width: 85% !important;
+        height: 270px !important;
         min-width: 0 !important;
     }
 
     .hero-text {
+        width: 100%;
         text-align: center;
     }
 
     .hero-text .greeting {
         font-size: 11px;
-        letter-spacing: 2px;
     }
 
     .hero-text h1 {
-        font-size: clamp(25px, 7vw, 32px);
-        line-height: 1.2;
+        font-size: clamp(25px, 7vw, 34px);
     }
 
     .hero-text h2 {
@@ -262,26 +234,24 @@ body {
 
     .hero-description {
         margin-top: 18px;
+        text-align: center;
     }
 
     .hero-description p {
         font-size: 12px;
-        line-height: 1.8;
     }
 
     .hero-buttons {
-        display: flex;
         justify-content: center;
-        gap: 10px;
     }
 
     .hero-buttons .btn {
-        padding: 11px 15px;
+        padding: 10px 15px;
         font-size: 12px;
     }
 
     .section {
-        padding: 50px 0;
+        padding: 55px 0;
     }
 
     .section-heading h2 {
@@ -293,65 +263,55 @@ body {
     }
 
     .skills-slider {
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 12px;
+        width: 100%;
     }
 
     .skill-card {
+        width: 100%;
+        min-width: 0;
+        padding: 13px 8px;
         font-size: 12px;
-        padding: 12px 5px;
     }
 
-    .skills-slider .skill-card:nth-child(5) {
+    .skill-card:last-child {
         grid-column: 1 / -1;
-        width: 50%;
+        width: calc(50% - 6px);
         justify-self: center;
     }
 
     .project-slider {
+        width: 100%;
         margin-top: 20px;
     }
 
     .projects-track .project-card {
-        padding: 14px;
-        gap: 17px;
+        padding: 15px;
+        gap: 15px;
         border-radius: 12px;
     }
 
     .project-image {
         height: 210px;
-        border-radius: 8px;
     }
 
     .project-info h3 {
-        font-size: 20px;
-    }
-
-    .project-number {
-        font-size: 10px;
+        font-size: 19px;
     }
 
     .project-description {
         font-size: 12px;
-        line-height: 1.7;
-        margin-bottom: 15px;
-    }
-
-    .project-detail {
-        margin-bottom: 15px;
     }
 
     .project-detail h4 {
-        font-size: 12px;
-    }
-
-    .tags {
-        gap: 6px;
+        font-size: 11px;
     }
 
     .tags span {
-        font-size: 10px;
         padding: 6px 9px;
+        font-size: 10px;
     }
 
     .project-features {
@@ -359,16 +319,16 @@ body {
     }
 
     .project-buttons {
-        margin-top: 15px;
+        gap: 8px;
     }
 
     .project-link {
+        padding: 9px 12px;
         font-size: 11px;
-        padding: 11px 15px;
     }
 
     .project-navigation {
-        gap: 20px;
+        gap: 18px;
     }
 
     .project-navigation button {
@@ -377,13 +337,13 @@ body {
     }
 
     .cv-content {
-        padding: 28px 18px;
-        border-radius: 14px;
+        padding: 30px 18px;
     }
 
     .cv-icon {
         width: 65px;
-        height: 70px;
+        height: 75px;
+        font-size: 20px;
     }
 
     .cv-content h3 {
@@ -401,17 +361,15 @@ body {
 
     .cv-buttons .btn {
         width: 100%;
-        padding: 12px;
     }
 
     .contact-links {
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
     }
 
     .contact-links a {
         width: 100%;
-        padding: 13px;
         font-size: 13px;
     }
 
@@ -420,54 +378,49 @@ body {
         font-size: 11px;
     }
 
-    .back-to-top {
-        width: 42px;
-        height: 42px;
-        right: 15px;
-        bottom: 15px;
-    }
-
-    /* IMAGE PREVIEW */
-
     .image-preview {
-        padding: 12px;
+        padding: 15px;
     }
 
     .image-preview img {
-        max-width: 96%;
+        max-width: 100%;
         max-height: 75vh;
     }
 }
 
 @media (max-width: 360px) {
+    .container,
+    .hero-content {
+        width: 92%;
+    }
 
     .hero-image {
-        width: 220px !important;
-        height: 230px !important;
+        width: 230px !important;
+        height: 240px !important;
     }
 
     .hero-text h1 {
         font-size: 24px;
     }
 
-    .hero-text h2 {
-        font-size: 15px;
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .hero-buttons .btn {
-        padding: 10px 11px;
-        font-size: 11px;
+        width: 100%;
+    }
+
+    .project-image {
+        height: 180px;
     }
 
     .projects-track .project-card {
         padding: 12px;
     }
 
-    .project-image {
-        height: 175px;
-    }
-
-    .project-info h3 {
-        font-size: 18px;
+    .skill-card {
+        font-size: 11px;
     }
 }
