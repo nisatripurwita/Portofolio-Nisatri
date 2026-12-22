@@ -1366,3 +1366,56 @@ nav a {
         min-width: unset;
     }
 }
+
+/* PERBAIKAN TAMPILAN BERANDA DESKTOP */
+.hero {
+    min-height: auto;
+    padding: 65px 0 60px;
+}
+
+.hero-content {
+    max-width: 1000px;
+}
+
+.hero-profile {
+    gap: 25px;
+    align-items: center;
+}
+
+.hero-image {
+    width: 350px !important;
+    height: 420px !important;
+    flex-shrink: 0;
+}
+
+.hero-text {
+    margin-left: 10px;
+}
+
+.hero-text h1 {
+    font-size: clamp(25px, 3.5vw, 40px);
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .hero-image {
+        width: 320px !important;
+        height: 380px !important;
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    .hero {
+        padding: 45px 0 40px;
+    }
+
+    .hero-image {
+        width: 230px !important;
+        height: 250px !important;
+    }
+
+    .hero-profile {
+        gap: 5px;
+    }
+}
