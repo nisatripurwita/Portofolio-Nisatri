@@ -34,6 +34,31 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    const cvFile = "assets/cv/CV_Nisatri_Purwita.pdf";
+
+    document.querySelectorAll(".cv-buttons a").forEach(function (button) {
+        const buttonText = button.textContent.trim().toLowerCase();
+
+        button.href = cvFile;
+
+        if (
+            buttonText.includes("lihat") ||
+            buttonText.includes("view")
+        ) {
+            button.target = "_blank";
+            button.rel = "noopener noreferrer";
+            button.removeAttribute("download");
+        }
+
+        if (
+            buttonText.includes("unduh") ||
+            buttonText.includes("download")
+        ) {
+            button.removeAttribute("target");
+            button.download = "CV_Nisatri_Purwita.pdf";
+        }
+    });
+
     const typingElements = [
         document.querySelector(".hero-text .greeting"),
         document.querySelector(".hero-text h1"),
@@ -76,7 +101,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         setTimeout(typeNextElement, 500);
-
     }
 
     const revealElements = document.querySelectorAll(
@@ -158,7 +182,6 @@ document.addEventListener("DOMContentLoaded", function () {
         updateProject();
     }
 
-
     const preview = document.createElement("div");
     preview.className = "image-preview";
 
@@ -202,7 +225,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-
     document.querySelectorAll(
         ".btn, .project-link, .contact-links a, .project-navigation button"
     ).forEach(function (button) {
@@ -227,9 +249,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 bubble.remove();
             }, 700);
         });
-
     });
-
 
     const backToTop = document.createElement("button");
 
