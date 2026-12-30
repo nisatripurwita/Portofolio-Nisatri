@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    const cvFile = "./cv/CV%20NISATRI%20PURWITA.pdf";
+    const cvFile = "CV_NISATRIP.pdf";
 
     document.querySelectorAll(".cv-buttons a").forEach(function (button) {
         const buttonText = button.textContent.trim().toLowerCase();
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (buttonText.includes("unduh") || buttonText.includes("download")) {
             button.removeAttribute("target");
-            button.download = "CV_Nisatri_Purwita.pdf";
+            button.download = "CV_NISATRIP.pdf";
         }
     });
 
